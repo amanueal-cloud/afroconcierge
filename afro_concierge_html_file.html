@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afro Concierge — Your Life, Handled.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #f0ede6; }
+
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; border-bottom: 0.5px solid #2a2a2a; position: sticky; top: 0; background: #0a0a0a; z-index: 100; }
+    .logo { font-size: 18px; font-weight: 500; letter-spacing: 1px; color: #c9a84c; cursor: pointer; }
+    .nav-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .nav-cta { background: #c9a84c; color: #0a0a0a; border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .nav-cta:hover { background: #e0bc6a; }
+    .nav-link { background: transparent; color: #aaa; border: 0.5px solid #333; padding: 8px 18px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+    .nav-link:hover { color: #c9a84c; border-color: #c9a84c44; }
+
+    /* AUTH */
+    .auth-page { display: flex; align-items: center; justify-content: center; min-height: 80vh; padding: 2rem; }
+    .auth-card { background: #111; border: 0.5px solid #222; border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 440px; }
+    .auth-logo { color: #c9a84c; font-size: 20px; font-weight: 500; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .auth-title { font-size: 24px; font-weight: 500; margin-bottom: 0.4rem; }
+    .auth-sub { font-size: 14px; color: #666; margin-bottom: 2rem; }
+    .auth-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .auth-field label { font-size: 12px; color: #888; letter-spacing: 0.5px; }
+    .auth-field input, .auth-field select { background: #1a1a1a; border: 0.5px solid #333; color: #f0ede6; border-radius: 8px; padding: 11px 14px; font-size: 14px; font-family: inherit; }
+    .auth-field input:focus, .auth-field select:focus { outline: none; border-color: #c9a84c66; }
+    .auth-field select option { background: #1a1a1a; }
+    .auth-btn { width: 100%; background: #c9a84c; color: #0a0a0a; border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 6px; }
+    .auth-btn:hover { background: #e0bc6a; }
+    .auth-switch { text-align: center; margin-top: 1.25rem; font-size: 13px; color: #666; }
+    .auth-switch a { color: #c9a84c; cursor: pointer; }
+    .auth-switch a:hover { text-decoration: underline; }
+    .auth-error { background: #2a1010; border: 0.5px solid #5a2020; color: #f09595; font-size: 13px; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; }
+    .plan-selector { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .plan-opt { background: #1a1a1a; border: 0.5px solid #333; border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; transition: border-color 0.15s; }
+    .plan-opt:hover { border-color: #c9a84c66; }
+    .plan-opt.selected { border-color: #c9a84c; background: #1a1505; }
+    .plan-opt-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .plan-opt-price { font-size: 11px; color: #c9a84c; }
+    .plan-opt-type { font-size: 10px; color: #555; margin-top: 2px; }
+
+    /* HERO */
+    .hero { padding: 5rem 2rem 4rem; text-align: center; border-bottom: 0.5px solid #1a1a1a; }
+    .hero-badge { display: inline-block; background: #1a1a0a; color: #c9a84c; border: 0.5px solid #c9a84c44; font-size: 12px; padding: 4px 14px; border-radius: 20px; margin-bottom: 1.5rem; letter-spacing: 1px; }
+    .hero h1 { font-size: 52px; font-weight: 500; line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 span { color: #c9a84c; }
+    .hero p { font-size: 17px; color: #888; max-width: 520px; margin: 0 auto 2rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #c9a84c; color: #0a0a0a; border: none; padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; }
+    .btn-primary:hover { background: #e0bc6a; }
+    .btn-outline { background: transparent; color: #f0ede6; border: 0.5px solid #444; padding: 13px 28px; border-radius: 8px; font-size: 15px; cursor: pointer; }
+    .btn-outline:hover { border-color: #c9a84c; color: #c9a84c; }
+
+    /* SERVICES */
+    .services { padding: 4rem 2rem; border-bottom: 0.5px solid #1a1a1a; }
+    .section-label { font-size: 12px; color: #c9a84c; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .section-title { font-size: 28px; font-weight: 500; margin-bottom: 2rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .service-card { background: #111; border: 0.5px solid #222; border-radius: 12px; padding: 1.25rem; cursor: pointer; }
+    .service-card:hover { border-color: #c9a84c66; }
+    .svc-icon { font-size: 20px; margin-bottom: 0.75rem; }
+    .svc-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .svc-desc { font-size: 12px; color: #666; line-height: 1.5; }
+
+    /* PRICING */
+    .pricing { padding: 4rem 2rem; border-bottom: 0.5px solid #1a1a1a; }
+    .pricing-toggle { display: flex; align-items: center; gap: 10px; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .tog-btn { background: #111; border: 0.5px solid #333; color: #888; padding: 8px 20px; border-radius: 20px; font-size: 13px; cursor: pointer; }
+    .tog-btn.active { background: #c9a84c; color: #0a0a0a; border-color: #c9a84c; font-weight: 500; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .price-card { background: #111; border: 0.5px solid #222; border-radius: 16px; padding: 1.75rem; position: relative; }
+    .price-card.featured { border: 1.5px solid #c9a84c; }
+    .price-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #c9a84c; color: #0a0a0a; font-size: 11px; font-weight: 500; padding: 3px 14px; border-radius: 20px; white-space: nowrap; }
+    .price-tier { font-size: 12px; color: #c9a84c; letter-spacing: 1.5px; margin-bottom: 0.5rem; }
+    .price-name { font-size: 20px; font-weight: 500; margin-bottom: 0.25rem; }
+    .price-desc { font-size: 13px; color: #666; margin-bottom: 1.25rem; line-height: 1.5; }
+    .price-amount { font-size: 36px; font-weight: 500; margin-bottom: 0.25rem; }
+    .price-amount sup { font-size: 18px; vertical-align: super; }
+    .price-period { font-size: 13px; color: #666; margin-bottom: 1.5rem; }
+    .price-features { list-style: none; margin-bottom: 1.75rem; }
+    .price-features li { font-size: 13px; color: #aaa; padding: 6px 0; border-bottom: 0.5px solid #1a1a1a; display: flex; align-items: center; gap: 8px; }
+    .price-features li:last-child { border-bottom: none; }
+    .check { color: #c9a84c; font-size: 12px; }
+    .price-cta { width: 100%; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .price-cta-gold { background: #c9a84c; color: #0a0a0a; border: none; }
+    .price-cta-gold:hover { background: #e0bc6a; }
+    .price-cta-outline { background: transparent; color: #f0ede6; border: 0.5px solid #444; }
+    .price-cta-outline:hover { border-color: #c9a84c; color: #c9a84c; }
+
+    /* REQUEST FORM */
+    .order-section { padding: 4rem 2rem; border-bottom: 0.5px solid #1a1a1a; }
+    .order-form { background: #111; border: 0.5px solid #222; border-radius: 16px; padding: 2rem; max-width: 600px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-field label { font-size: 12px; color: #888; letter-spacing: 0.5px; }
+    .form-field input, .form-field select, .form-field textarea { background: #1a1a1a; border: 0.5px solid #333; color: #f0ede6; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; resize: none; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: #c9a84c66; }
+    .form-field select option { background: #1a1a1a; }
+    .submit-btn { width: 100%; background: #c9a84c; color: #0a0a0a; border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 4px; }
+    .submit-btn:hover { background: #e0bc6a; }
+
+    /* DASHBOARD */
+    .dashboard { padding: 2.5rem 2rem; }
+    .dash-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 12px; }
+    .dash-welcome { font-size: 24px; font-weight: 500; }
+    .dash-welcome span { color: #c9a84c; }
+    .dash-sub { font-size: 14px; color: #666; margin-top: 4px; }
+    .plan-chip { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-left: 8px; vertical-align: middle; font-weight: 500; }
+    .chip-individual { background: #1a1a1a; color: #888; border: 0.5px solid #333; }
+    .chip-premium { background: #1a1505; color: #c9a84c; border: 0.5px solid #c9a84c44; }
+    .chip-corporate { background: #050f1a; color: #85b7eb; border: 0.5px solid #378add44; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 2rem; }
+    .stat-card { background: #111; border: 0.5px solid #222; border-radius: 10px; padding: 1rem; }
+    .stat-label { font-size: 11px; color: #666; letter-spacing: 1px; margin-bottom: 6px; }
+    .stat-val { font-size: 26px; font-weight: 500; color: #c9a84c; }
+    .requests-list { display: flex; flex-direction: column; gap: 10px; }
+    .req-row { background: #111; border: 0.5px solid #222; border-radius: 12px; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .req-svc-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .req-detail-text { font-size: 12px; color: #666; }
+    .status-pill { font-size: 11px; padding: 4px 12px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+    .s-pending { background: #1a1505; color: #c9a84c; border: 0.5px solid #c9a84c44; }
+    .s-progress { background: #050f2a; color: #85b7eb; border: 0.5px solid #378add44; }
+    .s-done { background: #051a0a; color: #97c459; border: 0.5px solid #63992244; }
+    .empty-state { text-align: center; padding: 4rem 2rem; color: #444; }
+    .empty-state p { margin-bottom: 1.5rem; font-size: 15px; }
+
+    /* ADMIN TRACKER */
+    .tracker { padding: 4rem 2rem; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .col-head { font-size: 12px; letter-spacing: 1.5px; color: #666; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 0.5px solid #1a1a1a; display: flex; align-items: center; justify-content: space-between; }
+    .col-count { background: #1a1a1a; color: #888; font-size: 11px; padding: 2px 7px; border-radius: 10px; }
+    .request-card { background: #111; border: 0.5px solid #222; border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+    .req-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .req-svc { font-size: 11px; color: #c9a84c; margin-bottom: 4px; }
+    .req-plan-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 6px; }
+    .tag-individual { background: #1a1a1a; color: #888; }
+    .tag-premium { background: #1a1505; color: #c9a84c; }
+    .tag-corporate { background: #050f1a; color: #85b7eb; }
+    .req-deet { font-size: 11px; color: #666; margin-bottom: 8px; line-height: 1.4; }
+    .req-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .act-btn { font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 0.5px solid #333; background: transparent; color: #aaa; cursor: pointer; }
+    .act-btn:hover { border-color: #c9a84c; color: #c9a84c; }
+    .empty-col { font-size: 12px; color: #444; text-align: center; padding: 2rem 0; }
+    .badge { background: #c9a84c; color: #0a0a0a; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-left: 8px; }
+
+    .footer { border-top: 0.5px solid #1a1a1a; padding: 2rem; text-align: center; color: #444; font-size: 13px; }
+    .footer span { color: #c9a84c; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 34px; }
+      .cols { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo" onclick="goHome()">AFRO CONCIERGE</div>
+  <div class="nav-right" id="nav-right">
+    <button class="nav-link" onclick="showPage('login')">Log in</button>
+    <button class="nav-cta" onclick="showPage('signup')">Sign up</button>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge">PREMIUM CONCIERGE SERVICES</div>
+    <h1>Your Life,<br><span>Handled.</span></h1>
+    <p>We take care of the details so you can focus on what matters. From travel to lifestyle management — we are your personal team.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('signup')">Get Started</button>
+      <button class="btn-outline" onclick="scrollTo('pricing-section')">View Pricing</button>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="section-label">WHAT WE DO</div>
+    <div class="section-title">Our Services</div>
+    <div class="services-grid">
+      <div class="service-card" onclick="pickService('Travel & Logistics')"><div class="svc-icon">✈</div><div class="svc-name">Travel & Logistics</div><div class="svc-desc">Flights, hotels, transfers, full trip planning.</div></div>
+      <div class="service-card" onclick="pickService('Reservations')"><div class="svc-icon">🍽</div><div class="svc-name">Reservations</div><div class="svc-desc">Restaurants, events, venues — we secure your spot.</div></div>
+      <div class="service-card" onclick="pickService('Errands & Delivery')"><div class="svc-icon">📦</div><div class="svc-name">Errands & Delivery</div><div class="svc-desc">Shopping, pickups, deliveries handled for you.</div></div>
+      <div class="service-card" onclick="pickService('Lifestyle Management')"><div class="svc-icon">🌟</div><div class="svc-name">Lifestyle Management</div><div class="svc-desc">Scheduling, appointments, personal assistance.</div></div>
+      <div class="service-card" onclick="pickService('Event Planning')"><div class="svc-icon">🎉</div><div class="svc-name">Event Planning</div><div class="svc-desc">Private events, celebrations, corporate functions.</div></div>
+      <div class="service-card" onclick="pickService('Other')"><div class="svc-icon">💬</div><div class="svc-name">Custom Request</div><div class="svc-desc">Have something specific in mind? Just ask.</div></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing-section">
+    <div class="section-label">PLANS & PRICING</div>
+    <div class="section-title">Choose Your Plan</div>
+    <div class="pricing-toggle">
+      <button class="tog-btn active" onclick="switchPricing('individual', this)">Individual</button>
+      <button class="tog-btn" onclick="switchPricing('corporate', this)">Corporate</button>
+    </div>
+
+    <!-- Individual Plans -->
+    <div id="pricing-individual" class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">INDIVIDUAL</div>
+        <div class="price-name">Essential</div>
+        <div class="price-desc">Perfect for occasional help with everyday tasks.</div>
+        <div class="price-amount"><sup>$</sup>49</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Up to 5 requests/month</li>
+          <li><span class="check">✓</span> Errands & delivery</li>
+          <li><span class="check">✓</span> Restaurant reservations</li>
+          <li><span class="check">✓</span> 48-hr response time</li>
+          <li><span class="check">✓</span> Email support</li>
+        </ul>
+        <button class="price-cta price-cta-outline" onclick="signupWithPlan('individual-essential')">Get Started</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-tier">INDIVIDUAL</div>
+        <div class="price-name">Premium</div>
+        <div class="price-desc">For those who want dedicated, priority service.</div>
+        <div class="price-amount"><sup>$</sup>149</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Unlimited requests</li>
+          <li><span class="check">✓</span> All Essential features</li>
+          <li><span class="check">✓</span> Travel & trip planning</li>
+          <li><span class="check">✓</span> Lifestyle management</li>
+          <li><span class="check">✓</span> 4-hr priority response</li>
+          <li><span class="check">✓</span> Dedicated concierge</li>
+          <li><span class="check">✓</span> WhatsApp & phone support</li>
+        </ul>
+        <button class="price-cta price-cta-gold" onclick="signupWithPlan('individual-premium')">Get Premium</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">INDIVIDUAL</div>
+        <div class="price-name">Elite</div>
+        <div class="price-desc">White-glove service for the discerning client.</div>
+        <div class="price-amount"><sup>$</sup>349</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Everything in Premium</li>
+          <li><span class="check">✓</span> 24/7 availability</li>
+          <li><span class="check">✓</span> Event planning & coordination</li>
+          <li><span class="check">✓</span> VIP access & partnerships</li>
+          <li><span class="check">✓</span> 1-hr response guarantee</li>
+          <li><span class="check">✓</span> Personal relationship manager</li>
+        </ul>
+        <button class="price-cta price-cta-outline" onclick="signupWithPlan('individual-elite')">Get Elite</button>
+      </div>
+    </div>
+
+    <!-- Corporate Plans -->
+    <div id="pricing-corporate" class="pricing-grid" style="display:none;">
+      <div class="price-card">
+        <div class="price-tier">CORPORATE</div>
+        <div class="price-name">Starter</div>
+        <div class="price-desc">For small teams needing reliable concierge support.</div>
+        <div class="price-amount"><sup>$</sup>299</div>
+        <div class="price-period">per month · up to 5 users</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 5 team members</li>
+          <li><span class="check">✓</span> 20 requests/month</li>
+          <li><span class="check">✓</span> Travel & logistics</li>
+          <li><span class="check">✓</span> Meeting & venue bookings</li>
+          <li><span class="check">✓</span> 24-hr response time</li>
+          <li><span class="check">✓</span> Monthly usage report</li>
+        </ul>
+        <button class="price-cta price-cta-outline" onclick="signupWithPlan('corporate-starter')">Get Started</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-tier">CORPORATE</div>
+        <div class="price-name">Business</div>
+        <div class="price-desc">The full suite for growing businesses.</div>
+        <div class="price-amount"><sup>$</sup>699</div>
+        <div class="price-period">per month · up to 15 users</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 15 team members</li>
+          <li><span class="check">✓</span> Unlimited requests</li>
+          <li><span class="check">✓</span> All Starter features</li>
+          <li><span class="check">✓</span> Executive travel management</li>
+          <li><span class="check">✓</span> Corporate event planning</li>
+          <li><span class="check">✓</span> 4-hr priority response</li>
+          <li><span class="check">✓</span> Dedicated account manager</li>
+        </ul>
+        <button class="price-cta price-cta-gold" onclick="signupWithPlan('corporate-business')">Get Business</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">CORPORATE</div>
+        <div class="price-name">Enterprise</div>
+        <div class="price-desc">Custom solutions for large organisations.</div>
+        <div class="price-amount" style="font-size:26px;padding-top:6px;">Custom</div>
+        <div class="price-period">tailored pricing · unlimited users</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Unlimited team members</li>
+          <li><span class="check">✓</span> Unlimited requests</li>
+          <li><span class="check">✓</span> All Business features</li>
+          <li><span class="check">✓</span> 24/7 dedicated team</li>
+          <li><span class="check">✓</span> On-site concierge option</li>
+          <li><span class="check">✓</span> SLA & custom reporting</li>
+          <li><span class="check">✓</span> API & system integration</li>
+        </ul>
+        <button class="price-cta price-cta-outline" onclick="signupWithPlan('corporate-enterprise')">Contact Us</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="order-section" id="request-anchor">
+    <div class="section-label">GET STARTED</div>
+    <div class="section-title">Place a Request</div>
+    <div class="order-form">
+      <div class="form-row">
+        <div class="form-field"><label>FULL NAME</label><input type="text" id="f-name" placeholder="Your name" /></div>
+        <div class="form-field"><label>CONTACT</label><input type="text" id="f-contact" placeholder="Phone or email" /></div>
+      </div>
+      <div class="form-field"><label>SERVICE TYPE</label>
+        <select id="f-service">
+          <option value="">Select a service...</option>
+          <option>Travel & Logistics</option><option>Reservations</option><option>Errands & Delivery</option><option>Lifestyle Management</option><option>Event Planning</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-field"><label>REQUEST DETAILS</label><textarea id="f-details" rows="3" placeholder="Describe your request..."></textarea></div>
+      <button class="submit-btn" onclick="submitGuest()">Submit Request</button>
+    </div>
+  </section>
+
+  <section class="tracker" id="tracker-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px;">
+      <div><div class="section-label">ADMIN BOARD</div><div class="section-title" style="margin-bottom:0">All Requests <span class="badge" id="total-badge">0</span></div></div>
+    </div>
+    <div class="cols">
+      <div><div class="col-head">PENDING <span class="col-count" id="cnt-pending">0</span></div><div id="col-pending"></div><div class="empty-col" id="empty-pending">No pending requests</div></div>
+      <div><div class="col-head">IN PROGRESS <span class="col-count" id="cnt-progress">0</span></div><div id="col-progress"></div><div class="empty-col" id="empty-progress">None in progress</div></div>
+      <div><div class="col-head">DONE <span class="col-count" id="cnt-done">0</span></div><div id="col-done"></div><div class="empty-col" id="empty-done">Nothing completed yet</div></div>
+    </div>
+  </section>
+
+  <footer class="footer">&copy; 2026 <span>Afro Concierge</span> — Your Life, Handled.</footer>
+</div>
+
+<!-- SIGN UP -->
+<div id="page-signup" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">AFRO CONCIERGE</div>
+      <div class="auth-title">Create your account</div>
+      <div class="auth-sub">Track your requests in real time.</div>
+      <div id="signup-error" class="auth-error" style="display:none;"></div>
+      <div class="auth-field"><label>FULL NAME</label><input type="text" id="su-name" placeholder="Your full name" /></div>
+      <div class="auth-field"><label>EMAIL</label><input type="email" id="su-email" placeholder="you@example.com" /></div>
+      <div class="auth-field"><label>PHONE (optional)</label><input type="tel" id="su-phone" placeholder="+1 555 000 0000" /></div>
+      <div class="auth-field"><label>PASSWORD</label><input type="password" id="su-pass" placeholder="Min. 6 characters" /></div>
+      <div class="auth-field"><label>SELECT YOUR PLAN</label></div>
+      <div class="plan-selector" id="plan-selector">
+        <div class="plan-opt selected" onclick="selectPlan('individual-essential', this)">
+          <div class="plan-opt-name">Essential</div>
+          <div class="plan-opt-price">$49/mo</div>
+          <div class="plan-opt-type">Individual</div>
+        </div>
+        <div class="plan-opt" onclick="selectPlan('individual-premium', this)">
+          <div class="plan-opt-name">Premium</div>
+          <div class="plan-opt-price">$149/mo</div>
+          <div class="plan-opt-type">Individual</div>
+        </div>
+        <div class="plan-opt" onclick="selectPlan('individual-elite', this)">
+          <div class="plan-opt-name">Elite</div>
+          <div class="plan-opt-price">$349/mo</div>
+          <div class="plan-opt-type">Individual</div>
+        </div>
+        <div class="plan-opt" onclick="selectPlan('corporate-starter', this)">
+          <div class="plan-opt-name">Starter</div>
+          <div class="plan-opt-price">$299/mo</div>
+          <div class="plan-opt-type">Corporate</div>
+        </div>
+        <div class="plan-opt" onclick="selectPlan('corporate-business', this)">
+          <div class="plan-opt-name">Business</div>
+          <div class="plan-opt-price">$699/mo</div>
+          <div class="plan-opt-type">Corporate</div>
+        </div>
+        <div class="plan-opt" onclick="selectPlan('corporate-enterprise', this)">
+          <div class="plan-opt-name">Enterprise</div>
+          <div class="plan-opt-price">Custom</div>
+          <div class="plan-opt-type">Corporate</div>
+        </div>
+      </div>
+      <button class="auth-btn" onclick="doSignup()">Create Account</button>
+      <div class="auth-switch">Already have an account? <a onclick="showPage('login')">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOG IN -->
+<div id="page-login" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">AFRO CONCIERGE</div>
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Log in to follow your requests.</div>
+      <div id="login-error" class="auth-error" style="display:none;"></div>
+      <div class="auth-field"><label>EMAIL</label><input type="email" id="li-email" placeholder="you@example.com" /></div>
+      <div class="auth-field"><label>PASSWORD</label><input type="password" id="li-pass" placeholder="Your password" /></div>
+      <button class="auth-btn" onclick="doLogin()">Log In</button>
+      <div class="auth-switch">Don't have an account? <a onclick="showPage('signup')">Sign up</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard">
+    <div class="dash-header">
+      <div>
+        <div class="dash-welcome">Hello, <span id="dash-name">—</span> <span id="dash-plan-chip" class="plan-chip chip-individual"></span></div>
+        <div class="dash-sub" id="dash-plan-sub"></div>
+      </div>
+      <button class="btn-primary" onclick="showPage('new-request')">+ New Request</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-label">TOTAL</div><div class="stat-val" id="ds-total">0</div></div>
+      <div class="stat-card"><div class="stat-label">PENDING</div><div class="stat-val" id="ds-pending">0</div></div>
+      <div class="stat-card"><div class="stat-label">IN PROGRESS</div><div class="stat-val" id="ds-progress">0</div></div>
+      <div class="stat-card"><div class="stat-label">COMPLETED</div><div class="stat-val" id="ds-done">0</div></div>
+    </div>
+    <div class="requests-list" id="dash-requests"></div>
+  </div>
+  <footer class="footer">&copy; 2026 <span>Afro Concierge</span> — Your Life, Handled.</footer>
+</div>
+
+<!-- NEW REQUEST -->
+<div id="page-new-request" class="page">
+  <div style="padding:3rem 2rem;max-width:640px;">
+    <div class="section-label">YOUR ACCOUNT</div>
+    <div class="section-title">New Request</div>
+    <div class="order-form">
+      <div class="form-field"><label>SERVICE TYPE</label>
+        <select id="nr-service">
+          <option value="">Select a service...</option>
+          <option>Travel & Logistics</option><option>Reservations</option><option>Errands & Delivery</option><option>Lifestyle Management</option><option>Event Planning</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-field"><label>REQUEST DETAILS</label><textarea id="nr-details" rows="4" placeholder="Describe what you need..."></textarea></div>
+      <div style="display:flex;gap:10px;">
+        <button class="submit-btn" onclick="submitUserRequest()" style="flex:2;">Submit Request</button>
+        <button class="btn-outline" onclick="showPage('dashboard')" style="flex:1;padding:13px;border-radius:8px;font-size:15px;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PLAN_LABELS = {
+    'individual-essential': 'Essential',
+    'individual-premium': 'Premium',
+    'individual-elite': 'Elite',
+    'corporate-starter': 'Corporate Starter',
+    'corporate-business': 'Corporate Business',
+    'corporate-enterprise': 'Corporate Enterprise'
+  };
+
+  const PLAN_CHIP = {
+    'individual-essential': 'chip-individual',
+    'individual-premium': 'chip-premium',
+    'individual-elite': 'chip-premium',
+    'corporate-starter': 'chip-corporate',
+    'corporate-business': 'chip-corporate',
+    'corporate-enterprise': 'chip-corporate'
+  };
+
+  const PLAN_TAG = {
+    'individual-essential': 'tag-individual',
+    'individual-premium': 'tag-premium',
+    'individual-elite': 'tag-premium',
+    'corporate-starter': 'tag-corporate',
+    'corporate-business': 'tag-corporate',
+    'corporate-enterprise': 'tag-corporate'
+  };
+
+  let users = JSON.parse(localStorage.getItem('ac_users') || '{}');
+  let allRequests = JSON.parse(localStorage.getItem('ac_requests') || '[]');
+  let currentUser = null;
+  let nextId = parseInt(localStorage.getItem('ac_nextid') || '1');
+  let selectedPlan = 'individual-essential';
+
+  function save() {
+    localStorage.setItem('ac_users', JSON.stringify(users));
+    localStorage.setItem('ac_requests', JSON.stringify(allRequests));
+    localStorage.setItem('ac_nextid', String(nextId));
+  }
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+    updateNav();
+  }
+
+  function goHome() { showPage('home'); }
+
+  function scrollTo(id) {
+    showPage('home');
+    setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 50);
+  }
+
+  function switchPricing(type, btn) {
+    document.querySelectorAll('.tog-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pricing-individual').style.display = type === 'individual' ? 'grid' : 'none';
+    document.getElementById('pricing-corporate').style.display = type === 'corporate' ? 'grid' : 'none';
+  }
+
+  function selectPlan(plan, el) {
+    document.querySelectorAll('.plan-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedPlan = plan;
+  }
+
+  function signupWithPlan(plan) {
+    selectedPlan = plan;
+    document.querySelectorAll('.plan-opt').forEach(o => o.classList.remove('selected'));
+    const opts = document.querySelectorAll('.plan-opt');
+    const plans = ['individual-essential','individual-premium','individual-elite','corporate-starter','corporate-business','corporate-enterprise'];
+    const idx = plans.indexOf(plan);
+    if (idx >= 0 && opts[idx]) opts[idx].classList.add('selected');
+    showPage('signup');
+  }
+
+  function updateNav() {
+    const nr = document.getElementById('nav-right');
+    if (currentUser) {
+      nr.innerHTML = `<span style="font-size:13px;color:#888;">Hi, <span style="color:#c9a84c;">${currentUser.name.split(' ')[0]}</span></span>
+        <button class="nav-link" onclick="showPage('dashboard')">My Requests</button>
+        <button class="nav-link" onclick="logout()">Log out</button>`;
+    } else {
+      nr.innerHTML = `<button class="nav-link" onclick="showPage('login')">Log in</button>
+        <button class="nav-cta" onclick="showPage('signup')">Sign up</button>`;
+    }
+  }
+
+  function doSignup() {
+    const name = document.getElementById('su-name').value.trim();
+    const email = document.getElementById('su-email').value.trim().toLowerCase();
+    const phone = document.getElementById('su-phone').value.trim();
+    const pass = document.getElementById('su-pass').value;
+    const err = document.getElementById('signup-error');
+    if (!name || !email || !pass) { err.textContent = 'Please fill in name, email, and password.'; err.style.display = 'block'; return; }
+    if (pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.style.display = 'block'; return; }
+    if (users[email]) { err.textContent = 'An account with this email already exists.'; err.style.display = 'block'; return; }
+    err.style.display = 'none';
+    users[email] = { name, email, phone, pass, plan: selectedPlan };
+    save();
+    currentUser = users[email];
+    ['su-name','su-email','su-phone','su-pass'].forEach(id => document.getElementById(id).value = '');
+    renderDashboard();
+    showPage('dashboard');
+  }
+
+  function doLogin() {
+    const email = document.getElementById('li-email').value.trim().toLowerCase();
+    const pass = document.getElementById('li-pass').value;
+    const err = document.getElementById('login-error');
+    if (!users[email] || users[email].pass !== pass) { err.textContent = 'Invalid email or password.'; err.style.display = 'block'; return; }
+    err.style.display = 'none';
+    currentUser = users[email];
+    ['li-email','li-pass'].forEach(id => document.getElementById(id).value = '');
+    renderDashboard();
+    showPage('dashboard');
+  }
+
+  function logout() { currentUser = null; updateNav(); showPage('home'); }
+
+  function submitUserRequest() {
+    const service = document.getElementById('nr-service').value;
+    const details = document.getElementById('nr-details').value.trim();
+    if (!service) { alert('Please select a service.'); return; }
+    allRequests.push({ id: nextId++, owner: currentUser.email, name: currentUser.name, plan: currentUser.plan, service, details, status: 'pending', ts: Date.now() });
+    save();
+    ['nr-service','nr-details'].forEach(id => document.getElementById(id).value = '');
+    renderDashboard();
+    renderAdminBoard();
+    showPage('dashboard');
+  }
+
+  function submitGuest() {
+    const name = document.getElementById('f-name').value.trim();
+    const contact = document.getElementById('f-contact').value.trim();
+    const service = document.getElementById('f-service').value;
+    const details = document.getElementById('f-details').value.trim();
+    if (!name || !service) { alert('Please enter your name and select a service.'); return; }
+    allRequests.push({ id: nextId++, owner: null, name, contact, plan: 'guest', service, details, status: 'pending', ts: Date.now() });
+    save();
+    ['f-name','f-contact','f-service','f-details'].forEach(id => document.getElementById(id).value = '');
+    renderAdminBoard();
+    document.getElementById('tracker-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function pickService(s) {
+    if (currentUser) { showPage('new-request'); setTimeout(() => document.getElementById('nr-service').value = s, 50); }
+    else { scrollTo('request-anchor'); setTimeout(() => document.getElementById('f-service').value = s, 300); }
+  }
+
+  function renderDashboard() {
+    if (!currentUser) return;
+    const plan = currentUser.plan || 'individual-essential';
+    const planLabel = PLAN_LABELS[plan] || plan;
+    const chipClass = PLAN_CHIP[plan] || 'chip-individual';
+    document.getElementById('dash-name').textContent = currentUser.name.split(' ')[0];
+    const chip = document.getElementById('dash-plan-chip');
+    chip.textContent = planLabel;
+    chip.className = 'plan-chip ' + chipClass;
+    document.getElementById('dash-plan-sub').textContent = 'Active plan: ' + planLabel;
+    const mine = allRequests.filter(r => r.owner === currentUser.email);
+    document.getElementById('ds-total').textContent = mine.length;
+    document.getElementById('ds-pending').textContent = mine.filter(r => r.status === 'pending').length;
+    document.getElementById('ds-progress').textContent = mine.filter(r => r.status === 'progress').length;
+    document.getElementById('ds-done').textContent = mine.filter(r => r.status === 'done').length;
+    const el = document.getElementById('dash-requests');
+    if (!mine.length) {
+      el.innerHTML = `<div class="empty-state"><p style="color:#666;">No requests yet. Let us handle something for you.</p><button class="btn-primary" onclick="showPage('new-request')">Make your first request</button></div>`;
+      return;
+    }
+    el.innerHTML = mine.slice().reverse().map(r => {
+      const pill = r.status === 'pending' ? 's-pending' : r.status === 'progress' ? 's-progress' : 's-done';
+      const label = r.status === 'pending' ? 'Pending' : r.status === 'progress' ? 'In Progress' : 'Completed';
+      return `<div class="req-row">
+        <div>
+          <div class="req-svc-name">${r.service}</div>
+          ${r.details ? `<div class="req-detail-text">${r.details}</div>` : ''}
+        </div>
+        <span class="status-pill ${pill}">${label}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function move(id, status) {
+    const r = allRequests.find(x => x.id === id);
+    if (r) { r.status = status; save(); renderAdminBoard(); if (currentUser && r.owner === currentUser.email) renderDashboard(); }
+  }
+
+  function renderAdminBoard() {
+    const cols = { pending: [], progress: [], done: [] };
+    allRequests.forEach(r => { if (r.status === 'pending') cols.pending.push(r); else if (r.status === 'progress') cols.progress.push(r); else cols.done.push(r); });
+    document.getElementById('total-badge').textContent = allRequests.length;
+    ['pending','progress','done'].forEach(s => {
+      const list = cols[s];
+      document.getElementById('cnt-' + s).textContent = list.length;
+      document.getElementById('empty-' + s).style.display = list.length ? 'none' : 'block';
+      document.getElementById('col-' + s).innerHTML = list.map(r => {
+        const tagClass = r.plan === 'guest' ? 'tag-individual' : (PLAN_TAG[r.plan] || 'tag-individual');
+        const tagLabel = r.plan === 'guest' ? 'Guest' : (PLAN_LABELS[r.plan] || r.plan);
+        return `<div class="request-card">
+          <div class="req-name">${r.name}</div>
+          <div class="req-svc">${r.service}</div>
+          <span class="req-plan-tag ${tagClass}">${tagLabel}</span>
+          ${r.details ? `<div class="req-deet">${r.details}</div>` : ''}
+          <div class="req-actions">
+            ${s === 'pending' ? `<button class="act-btn" onclick="move(${r.id},'progress')">Start</button>` : ''}
+            ${s === 'progress' ? `<button class="act-btn" onclick="move(${r.id},'done')">Complete</button><button class="act-btn" onclick="move(${r.id},'pending')">Hold</button>` : ''}
+            ${s === 'done' ? `<button class="act-btn" onclick="move(${r.id},'pending')">Reopen</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    });
+  }
+
+  renderAdminBoard();
+</script>
+</body>
+</html>
